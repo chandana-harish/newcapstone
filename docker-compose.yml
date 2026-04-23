@@ -78,7 +78,7 @@ services:
       dockerfile: Dockerfile
     container_name: tms-auth-service
     env_file:
-      - ./services/auth-service/.env
+      - ./services/auth-service/.env.example
     environment:
       MONGO_URI: mongodb://auth-mongo:27017/auth_db
     depends_on:
@@ -100,7 +100,7 @@ services:
       dockerfile: Dockerfile
     container_name: tms-user-service
     env_file:
-      - ./services/user-service/.env
+      - ./services/user-service/.env.example
     environment:
       MONGO_URI: mongodb://user-mongo:27017/user_db
       AUTH_SERVICE_URL: http://auth-service:4001
@@ -125,7 +125,7 @@ services:
       dockerfile: Dockerfile
     container_name: tms-training-service
     env_file:
-      - ./services/training-service/.env
+      - ./services/training-service/.env.example
     environment:
       MONGO_URI: mongodb://training-mongo:27017/training_db
       AUTH_SERVICE_URL: http://auth-service:4001
@@ -153,7 +153,7 @@ services:
       dockerfile: Dockerfile
     container_name: tms-attendance-service
     env_file:
-      - ./services/attendance-service/.env
+      - ./services/attendance-service/.env.example
     environment:
       MONGO_URI: mongodb://attendance-mongo:27017/attendance_db
       AUTH_SERVICE_URL: http://auth-service:4001
